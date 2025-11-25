@@ -10,7 +10,7 @@ export default function App() {
 
     const [bpm, setBpm] = useState(120);
     const [isRunning, setIsRunning] = useState(false);
-    const [soundPreset, setSoundPreset] = useState('click');
+    const [soundPreset, setSoundPreset] = useState('sine');
     const [timeSig, setTimeSig] = useState('4/4');
     const [dark, setDark] = useState(false);
     const [editingBpm, setEditingBpm] = useState(false);
