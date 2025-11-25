@@ -1,0 +1,259 @@
+:root {
+  --bg: #f2f4f8;
+  --card: #ffffff;
+  --muted: #3e4755;
+  --accent: #2563eb;
+  --text: #0b1526;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --card: #071025;
+  --muted: #9aa3b2;
+  --accent: #60a5fa;
+  --text: #e6eefc;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.app {
+  min-height: 100vh;
+  width: 90vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 780px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.12);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+@media (max-width: 1000px) {
+  .main {
+      grid-template-columns: 1fr;
+      gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dial-container {
+      width: 200px;
+      height: 200px;
+  }
+  .play-btn {
+      width: 90px;
+      height: 90px;
+      font-size: 16px;
+  }
+  .bpm-number {
+      font-size: 24px;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.small-btn,
+.toggle {
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: transparent;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.small-btn:hover,
+.toggle:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--card);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.select:hover {
+  border-color: var(--accent);
+}
+
+.beat-dots {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(130, 140, 160, 0.25);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.dot.active {
+  background: var(--accent);
+  transform: scale(1.7);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.dial-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  user-select: none;
+  touch-action: none;
+}
+
+.dial-svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.05s linear;
+}
+
+/* Base dial circle */
+.dial-bg {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.15);
+  stroke-width: 2;
+}
+
+/* Arc with momentum trail effect */
+.dial-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: url(#glow);
+  transition: stroke-dashoffset 0.15s ease-out;
+}
+
+/* Needle */
+.dial-needle {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: transform 0.08s linear;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,0.25));
+}
+
+/* Play button */
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+}
+
+.bpm-number {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.bpm-number:hover {
+  color: var(--accent);
+}
+
+.bpm-edit {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  width: 90px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 4px;
+  color: var(--text);
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.bpm-edit:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+/* SVG glow filter */
+svg defs {
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
